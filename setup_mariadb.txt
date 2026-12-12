@@ -1,0 +1,6 @@
+sudo apt install mariadb
+
+sudo system mariadb start
+
+sudo mariadb
+
