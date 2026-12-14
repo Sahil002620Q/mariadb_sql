@@ -26,7 +26,7 @@ SELECT names, release_date, score, budget,revenue FROM movies WHERE names LIKE '
 SELECT names,genre,score FROM movies WHERE genre LIKE '%Action%' and score >= 80;
 
 -- Task 8 : Show the top 10 highest-revenue movies (ORDER BY revenue DESC LIMIT 10). --
-SELECT names,revenue, FROM movies ORDER BY revenue DESC LIMIT 10;
+SELECT names,revenue FROM movies ORDER BY revenue DESC LIMIT 10;
 
 -- Hard --
 
