@@ -8,7 +8,7 @@ MAX(score) AS max_score
 FROM movies;
 
 -- Task 3 : Find the total combined revenue of all movies in the table. --
-SELECT SUM(revenue) AS toal_imbd_revenue FROM movies;
+SELECT SUM(revenue) AS total_imdb_revenue FROM movies;
 
 -- Task 4 : Count how many unique original languages exist in the table. --
 SELECT COUNT(DISTINCT orig_lang) AS unique_original_languages FROM movies; and prev file USE mariadb_sql;
@@ -21,9 +21,9 @@ CREATE TABLE movies_sandbox AS SELECT * FROM movies;
 
 -- Task 2 : Insert one new custom movie into movies_sandbox (pick any title, release date, score, genre, language, and status you like), then SELECT it back to verify. --
 INSERT INTO movies_sandbox(names, release_date, score, genre, orig_lang, status)
-Values('Avengers: Doomsday','2026-12-17',8.4,'Action, Adventure, Science Fiction, Fantasy, Thriller','English','Uneleased');
+Values('Avengers: Doomsday','2026-12-17',8.4,'Action, Adventure, Science Fiction, Fantasy, Thriller','English','Unreleased');
 SELECT * FROM movies_sandbox 
-WHERE names = 'Avengers: Doomsday'
+WHERE names = 'Avengers: Doomsday';
 
 -- Task 3 : Update the score of that movie you just inserted using WHERE names = '...', then SELECT it to confirm the change. --
 update movies_sandbox
@@ -46,7 +46,7 @@ where names = 'Avengers: Doomsday';
 -- Task 6 : Find all rows where orig_lang = 'Hindi' and score < 50 (preview with SELECT), then add +2.0 to their score using SET score = score + 2.0. --
 select names,orig_lang,score from movies_sandbox where orig_lang = 'Hindi' and score < 50;
 UPDATE movies_sandbox
-SET score = score + 2.0; 
+SET score = score + 2.0;
 where orig_lang = 'Hindi' and score < 50;
 
 -- Hard --
