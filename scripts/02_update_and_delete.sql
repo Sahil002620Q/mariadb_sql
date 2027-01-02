@@ -1,17 +1,4 @@
--- Task 1 : Find the total number of movies in the table. --
-SELECT COUNT(*) AS total_movies FROM movies;
-
--- Task 2 : Find the average movie score rounded to 2 decimal places, plus the lowest and highest score in the same query. --
-select ROUND(AVG(score),2) AS avg_score, 
-MIN(score) AS min_score, 
-MAX(score) AS max_score
-FROM movies;
-
--- Task 3 : Find the total combined revenue of all movies in the table. --
-SELECT SUM(revenue) AS total_imdb_revenue FROM movies;
-
--- Task 4 : Count how many unique original languages exist in the table. --
-SELECT COUNT(DISTINCT orig_lang) AS unique_original_languages FROM movies; and prev file USE mariadb_sql;
+USE mariadb_sql;
 
 -- Easy --
 
@@ -62,7 +49,6 @@ WHERE status = 'Canceled' OR (score = 0 and revenue = 0);
 SELECT COUNT(*) AS no_profit_no_loss 
 FROM movies_sandbox
 WHERE status = 'Canceled' OR (score = 0 and revenue = 0);
-
 
 -- Task 8 : Add a new column profit DECIMAL(15,2) using ALTER TABLE movies_sandbox ADD COLUMN profit DECIMAL(15,2);, then populate it for every row with UPDATE movies_sandbox SET profit = revenue - budget;. Finally, show the top 5 most profitable Avengers movies (WHERE names LIKE '%Avengers%' ORDER BY profit DESC LIMIT 5). --
 ALTER TABLE movies_sandbox
