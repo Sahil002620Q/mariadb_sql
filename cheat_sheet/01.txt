@@ -1,0 +1,7 @@
+Quick Cheat Sheet
+DISTINCT removes duplicate values: SELECT DISTINCT orig_lang FROM movies;
+LIKE matches partial text (% = any characters): WHERE names LIKE '%Avengers%'
+BETWEEN a AND b is inclusive of both a and b.
+IN ('a', 'b') matches any value in the list (cleaner than chaining OR).
+Parentheses with AND / OR: Always group OR conditions inside (...) when combining them with AND, otherwise SQL evaluates AND first and leaks unwanted rows.
+LIMIT x OFFSET y skips y rows and returns the next x.
