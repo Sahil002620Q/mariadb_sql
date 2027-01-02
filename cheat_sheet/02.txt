@@ -1,0 +1,25 @@
+Quick Concepts Before You Start
+Always practice destructive edits on a backup copy so your original movies table stays clean for later lessons:
+
+SQL
+CREATE TABLE movies_sandbox AS SELECT * FROM movies;
+Preview before UPDATE or DELETE: Run a SELECT with the exact same WHERE clause first so you know how many rows you are about to change.
+
+Never forget WHERE: Leaving it out updates or deletes every row in the table.
+
+Insert syntax:
+
+SQL
+INSERT INTO movies_sandbox (names, release_date, score, genre, orig_lang, status)
+VALUES ('Test Movie', '2026-01-01', 80.0, 'Action', 'English', 'Released');
+Update syntax:
+
+SQL
+UPDATE movies_sandbox
+SET score = 90.0
+WHERE names = 'Test Movie';
+Delete syntax:
+
+SQL
+DELETE FROM movies_sandbox
+WHERE names = 'Test Movie';
